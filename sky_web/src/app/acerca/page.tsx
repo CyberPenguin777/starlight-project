@@ -54,7 +54,7 @@ export default function AboutPage() {
             href="https://github.com/CyberPenguin777/"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-gold text-xs"
+            className="btn-outline text-xs"
           >
             <Github size={15} strokeWidth={1.85} aria-hidden="true" />
             <span>GitHub</span>
