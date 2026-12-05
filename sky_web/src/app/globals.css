@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+:root {
+  /* Regla 60-30-10 astronómica con contraste WCAG AA verificado */
+  --bg-void: #070913;
+  --bg-surface: #0e1324;
+  --bg-elevated: #141b33;
+  --border-subtle: rgba(244, 246, 251, 0.12);
+  --border-strong: rgba(232, 193, 103, 0.36);
+
+  --text-primary: #f4f6fb;
+  --text-secondary: #9aa4bf;
+  --text-muted: #7f8ba8;
+
+  /* Acento oro estelar (> 10:1 con texto #070913) */
+  --accent-gold: #e8c167;
+  --accent-gold-hover: #f1cf7f;
+  --accent-gold-ink: #070913;
+
+  /* Acentos técnicos (<= 5% del lienzo) */
+  --accent-cyan: #7ee8fa;
+  --accent-coral: #ff6b6b;
+
+  /* Curvas de animación (emil-design-eng + pedro-brand-guidelines) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  overflow-x: clip;
+  background-color: var(--bg-void);
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Superficies del navegador tematizadas (craft-floor) */
+::selection {
+  background-color: rgba(232, 193, 103, 0.28);
+  color: var(--text-primary);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--accent-gold);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 164, 191, 0.25);
+  border-radius: 999px;
+  border: 2px solid var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 193, 103, 0.5);
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.font-telemetry {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-poster-classic {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Liquid Glass reservado EXCLUSIVAMENTE a navegación flotante y controles HUD */
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 27, 51, 0.72),
+    rgba(11, 15, 30, 0.58)
+  );
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(244, 246, 251, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background: #10162a;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Tarjetas de contenido sólidas sin vidrio ni dobles contornos (squircles separados) */
+.surface-squircle {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+}
+
+/* Botones con respuesta táctil inmediata (emil-design-eng) */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-ink);
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-ui), transform 140ms var(--ease-ui);
+}
+
+.btn-gold:hover:not(:disabled) {
+  background-color: var(--accent-gold-hover);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  background-color: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-ui), background-color 180ms var(--ease-ui),
+    transform 140ms var(--ease-ui);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: rgba(232, 193, 103, 0.08);
+}
+
+.btn-outline:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-outline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Controles de formulario accesibles */
+.field-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  background-color: var(--bg-void);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  transition: border-color 160ms var(--ease-ui);
+}
+
+.field-input::placeholder {
+  color: var(--text-muted);
+}
+
+.field-input:focus {
+  border-color: var(--accent-gold);
+}
+
+/* Leaflet adaptado al tema nocturno */
+.leaflet-container {
+  background: #0b1020 !important;
+  font-family: var(--font-inter), sans-serif !important;
+}
+
+/* Transiciones de scrollytelling para textos y vistas sincronizadas al desplazamiento */
+.scrolly-beat {
+  transition: opacity 520ms var(--ease-out-expo), transform 580ms var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,41 @@
+# Entornos y cachés de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Frontend y compilaciones (preparado para Next.js)
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Registros y temporales
+*.log
+*.tmp
+
+# Compilaciones TypeScript
+*.tsbuildinfo
+.vercel/
+
+# Referencia local no versionada (versión previa en Python y herramientas del editor)
+sky_backend/
+sky_frontend/
+Dockerfile
+Procfile
+requirements.txt
+.agents/

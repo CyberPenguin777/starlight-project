@@ -1,0 +1,17 @@
+{
+  "name": "Starlight : Mapa estelar",
+  "short_name": "Starlight",
+  "description": "Descubre cómo se veía el cielo en cualquier fecha y lugar del mundo con datos reales de la NASA.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070913",
+  "theme_color": "#070913",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

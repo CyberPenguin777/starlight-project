@@ -1,85 +1,75 @@
-# ✨ Starlight Project
+# Starlight Project
 
-**Starlight** es una aplicación web interactiva que permite generar mapas estelares personalizados y precisos para cualquier fecha y lugar. Ideal para capturar la alineación de las estrellas en momentos memorables.
+Aplicación web astronómica creada por **CyberPenguin** (Pedro Cauich) para descubrir cómo se veía el cielo en cualquier fecha y lugar, crear cartas estelares imprimibles y explorar planetas en 3D con recursos abiertos de la NASA.
 
-![Starlight Preview](sky_frontend/assets/preview_placeholder.png) <!-- Opcional: Agrega una captura si tienes -->
+## Características principales
 
-## 🚀 Características
+- **Todo en Next.js 15 (`sky_web/`):** interfaz multipágina (`/`, `/mapa`, `/luna`, `/espacio-3d`, `/acerca`) y API astronómica nativa en TypeScript (`/api/v1/sky`, `/api/v1/geocode`, `/api/v1/sources`, `/api/health`) lista para desplegar en **Vercel** en un solo servicio.
+- **Scrollytelling minimalista:** portada narrativa sincronizada al desplazamiento con la Tierra y la Luna flotando sin contornos, texto cinético y ergonomía táctil que nunca bloquea el scroll vertical.
+- **Cálculo astronómico local en TypeScript:** `astronomy-engine` + `tz-lookup` + catálogo Hipparcos (`8 874` estrellas hasta magnitud `6.5` en `sky_web/src/data/hipparcos.json`), 88 constelaciones IAU, eclíptica y matriz de rotación `3×3`.
+- **Vía Láctea y modelos 3D de la NASA:** textura celeste *Deep Star Maps 2020* (`NASA SVS #4851`) optimizada a WebP y modelos 3D en doble carpeta (`original/` y `optimized/` comprimidos con Meshopt y WebP) para la Luna, Tierra, Saturno, Júpiter, Marte y Telescopio Espacial James Webb.
+- **Creador de cartas en `/mapa` y `/luna`:** formularios minimalistas centrados con selección de lugar por búsqueda, geolocalización o mapa interactivo, cuatro estilos visuales y exportación en PNG a 300 DPI o PDF tamaño carta.
+- **Explorador 3D en `/espacio-3d`:** visor interactivo con inclinación axial real de cada astro y exportación de ficha informativa en PNG.
 
-*   **Precisión Astronómica**: Utiliza `astropy` y catálogos estelares reales (Hipparcos) para calcular la posición de estrellas, constelaciones y planetas.
-*   **Diseño Premium**: Interfaz moderna con tema oscuro ("Deep Space") y efectos de cristal (Glassmorphism).
-*   **Personalización Total**:
-    *   Selección de fecha y hora exacta.
-    *   Ubicación por búsqueda (nombre de ciudad) o selección en mapa interactivo (Leaflet).
-    *   Mensaje dedicatoria personalizado.
-*   **Formatos de Exportación**:
-    *   📸 Imagen PNG de alta calidad.
-    *   📄 Archivo PDF tamaño carta listo para imprimir.
-
-## 📂 Estructura del Proyecto
+## Estructura del proyecto
 
 ```text
-root/
-│
-├── DEPLOYMENT.md          # Guía detallada para desplegar en la nube
-├── Procfile               # Configuración de arranque para Render/Heroku
-├── README.md              # Este archivo
-├── requirements.txt       # Dependencias de Python
-│
-├── sky_backend/           # Lógica del Servidor (Python/FastAPI)
-│   ├── data/              # Datos estáticos (ej. líneas de constelaciones)
-│   ├── app.py             # Servidor API (FastAPI)
-│   ├── constellations.py  # Módulo de cálculo de constelaciones
-│   ├── constellation_names.py # Mapeo de nombres IAU
-│   ├── main.py            # Script de prueba manual
-│   ├── models.py          # Modelos de datos
-│   ├── sky_engine.py      # Motor principal de generación
-│   ├── solar_system.py    # Cálculo de planetas, Sol y Luna
-│   └── stars.py           # Consulta de catálogo estelar
-│
-└── sky_frontend/          # Interfaz de Usuario (HTML/JS/CSS)
-    ├── assets/            # Imágenes y recursos estáticos
-    ├── css/
-    │   └── style.css      # Estilos globales y responsivos
-    ├── js/
-    │   └── main.js        # Lógica de dibujo en Canvas y conexión API
-    ├── index.html         # Página principal (Generador)
-    └── about.html         # Página "Sobre Nosotros"
+Starlight_project-main/
+├── .env.example
+├── .gitignore
+├── DEPLOYMENT.md                # Guía de despliegue unificado en Vercel
+├── README.md
+├── scripts/                     # Scripts reproducibles de catálogos y activos NASA
+│   ├── build_star_catalog.py
+│   ├── export_ts_catalog.py
+│   ├── export_home_skies.mjs
+│   ├── export_moon_texture.mjs
+│   ├── fetch_nasa_assets.py
+│   ├── fetch_nasa_models.py
+│   └── generate_og_image.mjs
+└── sky_web/                     # Aplicación completa Next.js (frontend + API en Vercel)
+    ├── next.config.ts
+    ├── package.json
+    ├── vercel.json
+    ├── public/assets/
+    │   ├── models/original/
+    │   ├── models/optimized/
+    │   └── textures/
+    └── src/
+        ├── app/
+        │   ├── api/             # Route Handlers astronómicos y geocode en TypeScript
+        │   ├── mapa/
+        │   ├── luna/
+        │   ├── espacio-3d/
+        │   └── acerca/
+        ├── components/
+        ├── data/                # hipparcos.json, constellations.json, celestial_curves.json
+        └── lib/
 ```
 
-## 🛠️ Instalación y Uso Local
+## Ejecución local
 
 ### Prerrequisitos
-*   **Python 3.10+** instalado.
-*   Navegador web moderno.
 
-### 1. Configurar el Backend (API)
+- Node.js 20 o superior.
 
-Abre una terminal en la carpeta raíz del proyecto:
+### Pasos
 
-1.  **Instalar dependencias**:
-    ```bash
-    pip install -r sky_backend/requirements.txt
-    ```
+```bash
+cd sky_web
+npm install
+npm run dev
+```
 
-2.  **Iniciar el servidor**:
-    ```bash
-    uvicorn sky_backend.app:app --reload
-    ```
-    *El servidor iniciará en `http://127.0.0.1:8000`.*
+Abre `http://localhost:3000`. No se requiere ningún servidor aparte.
 
-### 2. Iniciar el Frontend (Web)
+## Despliegue
 
-1.  Ve a la carpeta `sky_frontend`.
-2.  Abre el archivo `index.html` en tu navegador (doble clic).
-3.  ¡Listo! La web se conectará automáticamente a tu servidor local.
+El repositorio está conectado a **Vercel** con `sky_web` como *Root Directory*. Consulta [DEPLOYMENT.md](DEPLOYMENT.md).
 
-## 🌍 Despliegue (Deployment)
+## Autoría
 
-Para subir el proyecto a internet (Railway, Render, Netlify), consulta el archivo **[DEPLOYMENT.md](DEPLOYMENT.md)** incluido en este repositorio.
-
-## 📜 Licencia
-
-© 2026 Starlight Project.
-Creado por Pedro Cauich.
-
+© 2026 Starlight by **CyberPenguin** (Pedro Cauich).
+- GitHub: [github.com/CyberPenguin777](https://github.com/CyberPenguin777/)
+- Instagram: [@cyberpenguin777](https://www.instagram.com/cyberpenguin777/)
+- TikTok: [@cyber_penguin777](https://www.tiktok.com/@cyber_penguin777)
