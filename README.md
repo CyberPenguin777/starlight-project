@@ -1,4 +1,4 @@
-# Starlight Project
+# Starlight project
 
 Aplicación web astronómica creada por **CyberPenguin** (Pedro Cauich) para descubrir cómo se veía el cielo en cualquier fecha y lugar, crear cartas estelares imprimibles y explorar planetas en 3D con recursos abiertos de la NASA.
 
