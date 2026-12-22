@@ -98,7 +98,7 @@ a {
   font-family: var(--font-cormorant), Georgia, serif;
 }
 
-/* Liquid Glass reservado EXCLUSIVAMENTE a navegación flotante y controles HUD */
+/* Efecto de vidrio para la navegación flotante y los controles de la pantalla */
 .liquid-glass {
   background: linear-gradient(
     135deg,
