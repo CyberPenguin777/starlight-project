@@ -4,6 +4,8 @@
 
 [Abrir Starlight Project](https://starlight-project-jhc2-peach.vercel.app/)
 
+Este enlace abre la versión de Vercel. Si usas una instancia gratuita de Render, la primera carga tras un periodo de inactividad puede tardar cerca de un minuto.
+
 | Mapa estelar | Carta lunar |
 | :---: | :---: |
 | [![Mapa estelar](docs/capturas/mapa.png)](https://starlight-project-jhc2-peach.vercel.app/mapa) | [![Carta lunar](docs/capturas/luna.png)](https://starlight-project-jhc2-peach.vercel.app/luna) |
